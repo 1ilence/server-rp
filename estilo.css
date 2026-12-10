@@ -21,7 +21,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0; background: var(--fondo); color: var(--texto);
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif; line-height: 1.6;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 body::before { /* leve resplandor violeta de fondo */

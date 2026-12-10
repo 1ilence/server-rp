@@ -36,8 +36,13 @@ a:hover { color: var(--naranja); }
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--borde);
 }
-.barra .marca { font-weight: 700; font-size: 17px; color: var(--texto); text-decoration: none; margin-right: auto; }
+.barra .marca { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 17px; color: var(--texto); text-decoration: none; margin-right: auto; }
 .barra .marca span { color: var(--naranja); }
+.barra .marca .luna {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle at 62% 38%, transparent 44%, #e9dfff 45%);
+  box-shadow: 0 0 10px rgba(201,179,255,.6);
+}
 .barra nav { display: flex; gap: 22px; flex-wrap: wrap; }
 .barra nav a { color: var(--suave); text-decoration: none; font-size: 14px; }
 .barra nav a:hover { color: var(--texto); }
@@ -51,14 +56,24 @@ h2 { font-size: 26px; margin: 0 0 18px; }
 /* portada */
 .portada {
   position: relative; overflow: hidden;
-  margin-top: 32px; padding: 48px 40px;
-  border: 1px solid rgba(255, 138, 61, .25); border-radius: 22px;
-  background:
-    radial-gradient(520px 520px at 88% 10%, rgba(255, 138, 61, .30), transparent 70%),
-    linear-gradient(145deg, #161e38, #090c18);
+  margin-top: 32px; padding: 52px 40px; min-height: 360px;
+  border: 1px solid rgba(176, 126, 255, .30); border-radius: 22px;
+  background: linear-gradient(0deg, #120a26, #241552);
 }
+.hero-art { position: absolute; inset: 0; z-index: 0; }
+.hero-art .heroscene { width: 100%; height: 100%; display: block; }
+/* velo para que el texto se lea sobre el arte */
+.hero-art::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(18,10,38,.92) 0%, rgba(18,10,38,.72) 38%, rgba(18,10,38,.15) 66%, transparent 100%);
+}
+.hero-contenido { position: relative; z-index: 1; }
 .portada h1 { font-size: clamp(38px, 6vw, 60px); margin: 10px 0 8px; }
-.portada p { color: var(--suave); max-width: 600px; margin: 0 0 28px; font-size: 17px; }
+.portada p { color: #cdd3ea; max-width: 560px; margin: 0 0 28px; font-size: 17px; }
+/* estrellas que titilan */
+@keyframes tw { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+.heroscene .tw { animation: tw 3.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .heroscene .tw { animation: none; } }
 .botones { display: flex; gap: 12px; flex-wrap: wrap; }
 .boton {
   display: inline-flex; align-items: center; gap: 8px;
@@ -125,7 +140,28 @@ footer {
   padding: 26px max(24px, calc((100% - 1080px) / 2)); text-align: center;
 }
 
+/* aparición al hacer scroll */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* hover más vivo */
+.tarjeta, .pasos li { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.tarjeta:hover, .pasos li:hover { transform: translateY(-3px); border-color: rgba(176,126,255,.5); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+.boton { transition: transform .15s ease, background .15s ease, border-color .15s ease; }
+.boton:hover { transform: translateY(-2px); }
+
+/* captura del lanzador */
+.subtexto { color: var(--suave); max-width: 640px; margin: -6px 0 20px; font-size: 15.5px; }
+.captura {
+  margin: 0; border: 1px solid var(--borde); border-radius: 18px; overflow: hidden;
+  background: linear-gradient(145deg, #1a2238, #0b0f1c);
+  box-shadow: 0 24px 60px rgba(0,0,0,.45); padding: 10px;
+}
+.captura img { display: block; width: 100%; height: auto; border-radius: 10px; }
+
 @media (max-width: 640px) {
   .barra nav { display: none; }
-  .portada { padding: 36px 24px; }
+  .portada { padding: 36px 24px; min-height: 300px; }
+  .hero-art::after { background: linear-gradient(0deg, rgba(18,10,38,.55), rgba(18,10,38,.9)); }
 }

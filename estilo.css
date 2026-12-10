@@ -142,6 +142,9 @@ h2 { font-size: clamp(24px, 3.4vw, 34px); margin: 0; }
 .ventana-tit { margin-left: 10px; color: var(--tenue); font-size: 13px; }
 .ventana-cuerpo img { display: block; width: 100%; height: auto; }
 .cta-fila { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin: 26px 0 10px; }
+.descargas { text-align: center; margin: 2px 0 14px; color: var(--suave); font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 7px; }
+.descargas b { color: var(--violeta2); font-weight: 700; font-variant-numeric: tabular-nums; }
+.descargas .luna-mini { filter: drop-shadow(0 0 6px rgba(150,92,255,.6)); }
 .chico { text-align: center; color: var(--tenue); font-size: 13.5px; max-width: 620px; margin: 0 auto; }
 
 /* ---------- pasos ---------- */
